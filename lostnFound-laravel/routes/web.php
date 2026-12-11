@@ -11,6 +11,13 @@ Route::get('/katalog', [ItemController::class, 'katalog'])->name('katalog');
 Route::get('/detail/{item?}', [ItemController::class, 'detail'])->name('detail');
 Route::get('/tentang', [HomeController::class, 'tentang'])->name('tentang');
 
+Route::get('/storage/items/{filename}', function (string $filename) {
+    $path = storage_path('app/public/items/' . basename($filename));
+    abort_unless(file_exists($path), 404);
+
+    return response()->file($path);
+});
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
